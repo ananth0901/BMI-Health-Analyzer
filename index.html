@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BMI & Health Analyzer – Calculate your Body Mass Index and discover your health category instantly.">
+    <title>BMI & Health Analyzer – Biology Web Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated Background Blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <main class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 20V10"/>
+                    <path d="M12 20V4"/>
+                    <path d="M6 20v-6"/>
+                </svg>
+            </div>
+            <h1>BMI & Health Analyzer</h1>
+            <p class="subtitle">Biology Web Project</p>
+        </header>
+
+        <!-- Card -->
+        <div class="card">
+            <form id="bmi-form" autocomplete="off">
+                <!-- Height Input Group -->
+                <div class="input-group">
+                    <label for="height-input">
+                        <span class="label-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22V2"/>
+                                <path d="M17 7l-5-5-5 5"/>
+                                <path d="M7 17l5 5 5-5"/>
+                            </svg>
+                        </span>
+                        Height
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="number" id="height-input" placeholder="Enter your height" step="any" min="0">
+                        <div class="unit-toggle" id="height-unit-toggle">
+                            <button type="button" class="unit-btn active" data-unit="cm">cm</button>
+                            <button type="button" class="unit-btn" data-unit="m">m</button>
+                            <div class="unit-slider"></div>
+                        </div>
+                    </div>
+                    <span class="error-msg" id="height-error"></span>
+                </div>
+
+                <!-- Weight Input Group -->
+                <div class="input-group">
+                    <label for="weight-input">
+                        <span class="label-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="5" r="3"/>
+                                <path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.23A2 2 0 0 0 4 21h16a2 2 0 0 0 1.9-2.77l-2.495-8.77A2 2 0 0 0 17.5 8h-11z"/>
+                            </svg>
+                        </span>
+                        Weight
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="number" id="weight-input" placeholder="Enter your weight" step="any" min="0">
+                        <span class="input-unit">kg</span>
+                    </div>
+                    <span class="error-msg" id="weight-error"></span>
+                </div>
+
+                <!-- Buttons -->
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary" id="calculate-btn">
+                        <span class="btn-text">Calculate BMI</span>
+                        <span class="btn-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14"/>
+                                <path d="M12 5l7 7-7 7"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="reset-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                        </svg>
+                        Reset
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Section -->
+            <div class="result-section" id="result-section">
+                <div class="result-divider">
+                    <span>Your Result</span>
+                </div>
+
+                <div class="result-card" id="result-card">
+                    <div class="bmi-display">
+                        <span class="bmi-label">Your BMI</span>
+                        <span class="bmi-value" id="bmi-value">--</span>
+                    </div>
+
+                    <div class="category-badge" id="category-badge">
+                        <span class="category-dot"></span>
+                        <span class="category-text" id="category-text">--</span>
+                    </div>
+
+                    <p class="health-tip" id="health-tip"></p>
+                </div>
+
+                <!-- BMI Scale -->
+                <div class="bmi-scale">
+                    <div class="scale-bar">
+                        <div class="scale-segment underweight">
+                            <span>Underweight</span>
+                            <small>&lt;18.5</small>
+                        </div>
+                        <div class="scale-segment normal">
+                            <span>Normal</span>
+                            <small>18.5–24.9</small>
+                        </div>
+                        <div class="scale-segment overweight">
+                            <span>Overweight</span>
+                            <small>25–29.9</small>
+                        </div>
+                        <div class="scale-segment obese">
+                            <span>Obese</span>
+                            <small>30+</small>
+                        </div>
+                    </div>
+                    <div class="scale-pointer" id="scale-pointer">
+                        <div class="pointer-arrow"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built for academic demonstration &middot; Biology Web Project</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
